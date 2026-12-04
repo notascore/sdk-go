@@ -17,7 +17,7 @@ import (
 )
 
 // Versao é a versão deste SDK.
-const Versao = "0.1.0"
+const Versao = "0.2.0"
 
 // Endereços da API por ambiente.
 const (

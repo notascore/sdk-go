@@ -179,6 +179,14 @@ func TestPaginacaoXMLEAguardar(t *testing.T) {
 	}
 }
 
+func TestDANFSeEmBytes(t *testing.T) {
+	nc, ped := servidor(t, resposta{200, map[string]string{"Content-Type": "application/pdf"}, "%PDF-1"})
+	b, err := nc.Documentos.BaixarPDF(context.Background(), "d1")
+	if err != nil || string(b) != "%PDF-1" || (*ped)[0].caminho != "/v1/documentos/d1/pdf" {
+		t.Fatal(string(b), err, (*ped)[0].caminho)
+	}
+}
+
 func TestAssinaturaDoWebhook(t *testing.T) {
 	segredo, corpo := "whsec_teste", []byte(`{"id":"e1"}`)
 	agora := time.Unix(1_800_000_000, 0)

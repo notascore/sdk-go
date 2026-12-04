@@ -429,6 +429,14 @@ func (r *Documentos) BaixarXML(ctx context.Context, id string, opcoes ...Opcao) 
 	return string(b), err
 }
 
+// BaixarPDF: Baixar o DANFSe (PDF). O DANFSe v2.0 da NFS-e autorizada, gerado do XML oficial no leiaute da NT SE/CGNFS-e nº 008. Nota cancelada sai com a marca "CANCELADA".
+//
+// GET /v1/documentos/{id}/pdf
+func (r *Documentos) BaixarPDF(ctx context.Context, id string, opcoes ...Opcao) ([]byte, error) {
+	b, err := r.n.chamar(ctx, especificacao{metodo: "GET", caminho: "/v1/documentos/{id}/pdf", caminhoParams: []string{"id"}, consulta: []string{}, corpo: false, idempotencia: false, resposta: "binario"}, []string{id}, nil, opcoes)
+	return b, err
+}
+
 // Cancelar: Cancelar NFS-e. Pede o cancelamento à SEFIN. A nota fica em CANCELAMENTO_PEDIDO até o evento ser registrado; o resultado chega por document.canceled ou document.cancel_rejected.
 //
 // POST /v1/documentos/{id}/cancelar
